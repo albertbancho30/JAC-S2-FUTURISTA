@@ -29,11 +29,15 @@ jobs:
           gradle-version: "8.9"
 
       - name: Build debug APK
-        run: gradle assembleDebug --no-daemon --stacktrace
+        run: |
+          DIR=$(dirname "$(find . -maxdepth 3 -name settings.gradle | head -n 1)")
+          echo "Proyecto encontrado en: $DIR"
+          cd "$DIR"
+          gradle assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: JAC-S2-Smart-OS-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: "**/build/outputs/apk/debug/app-debug.apk"
           if-no-files-found: error
